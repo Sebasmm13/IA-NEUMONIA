@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificador MRI / Rayos X - CNN JavaScript</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-vis@1.5.1/dist/tfjs-vis.umd.min.js"></script>
+    
+    <!-- Estilos CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>🩺 AI Diagnostic Pro</h1>
+            <p>Clasificación Médica (Normal vs Neumonía) usando Redes Neuronales Convolucionales en JavaScript</p>
+        </header>
+
+        <main class="dashboard">
+            <!-- Sección de Entrenamiento -->
+            <section class="card glass-panel" id="training-section">
+                <h2>1. Entrenamiento del Modelo</h2>
+                <p class="subtitle">Selecciona imágenes de entrenamiento para cada clase.</p>
+                
+                <div class="upload-group">
+                    <div class="upload-box normal-box">
+                        <h3>🟢 Clase: Normal</h3>
+                        <label class="custom-file-upload">
+                            <input type="file" id="upload-normal" accept="image/*" multiple>
+                            Cargar Imágenes (Normal)
+                        </label>
+                        <span id="count-normal" class="badge">0 seleccionadas</span>
+                    </div>
+
+                    <div class="upload-box anomaly-box">
+                        <h3>🔴 Clase: Neumonía</h3>
+                        <label class="custom-file-upload">
+                            <input type="file" id="upload-anomaly" accept="image/*" multiple>
+                            Cargar Imágenes (Neumonía)
+                        </label>
+                        <span id="count-anomaly" class="badge">0 seleccionadas</span>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button id="btn-build" class="btn btn-secondary">Construir Arquitectura</button>
+                    <button id="btn-train" class="btn btn-primary" disabled>🚀 Entrenar Modelo</button>
+                </div>
+                <div class="action-bar" style="margin-top: 10px;">
+                    <button id="btn-save" class="btn btn-accent hidden">💾 Descargar Modelo (para no entrenar de nuevo)</button>
+                    <label class="custom-file-upload" style="flex:1; text-align:center; margin:0;">
+                        <input type="file" id="upload-model" accept=".json,.bin" multiple>
+                        Cargar Modelo Guardado (.json y .bin)
+                    </label>
+                </div>
+                <div class="status-bar">
+                    <div id="training-status">Estado: Esperando datos...</div>
+                    <div class="progress-bar-container hidden" id="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Predicción -->
+            <section class="card glass-panel" id="prediction-section">
+                <h2>2. Predicción en Vivo</h2>
+                <p class="subtitle">Sube una nueva radiografía para analizar.</p>
+                
+                <div class="predict-area">
+                    <label class="custom-file-upload upload-predict">
+                        <input type="file" id="upload-test" accept="image/*">
+                        Seleccionar Imagen a Evaluar
+                    </label>
+                    <div class="preview-container">
+                        <img id="preview-image" src="" alt="Vista previa" class="hidden">
+                        <div id="preview-placeholder">Vista Previa de Radiografía</div>
+                    </div>
+                    <button id="btn-predict" class="btn btn-accent" disabled>🧠 Analizar Imagen</button>
+                </div>
+
+                <div id="prediction-result" class="result-box hidden">
+                    <h3 id="result-diagnosis">Diagnóstico: --</h3>
+                    <p id="result-confidence">Confianza: --%</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script de la aplicación -->
+    <script src="app.js"></script>
+</body>
+</html>
